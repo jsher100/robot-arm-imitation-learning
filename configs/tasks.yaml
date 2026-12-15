@@ -1,0 +1,17 @@
+# The three LIBERO-Object tasks this project trains on (task_id = index in the libero_object suite).
+# ACT and Diffusion Policy take no language input, so we train one policy per task.
+suite: libero_object
+tasks:
+  - id: 0
+    name: alphabet_soup
+    language: "pick up the alphabet soup and place it in the basket"
+  - id: 1
+    name: cream_cheese
+    language: "pick up the cream cheese and place it in the basket"
+  - id: 2
+    name: salad_dressing
+    language: "pick up the salad dressing and place it in the basket"
+dataset:
+  repo_id: lerobot/libero      # 1,693 episodes, 40 tasks, 2 cameras 256x256, state 8, action 7
+  # Pin the revision you trained on in the write-up (see scripts/select_episodes.py output).
+lerobot_commit: 8912ef53d00283fb39fcceeeda51c014ad547f6a   # LeRobot main, Dec 14 2026 (v0.7.2); tested on CPU Dec 15

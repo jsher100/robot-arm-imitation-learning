@@ -1,0 +1,89 @@
+{
+  "0": {
+    "description": "pick up the alphabet soup and place it in the basket",
+    "make_s": 0.6,
+    "sec_per_step": 0.126,
+    "obs_shapes": {
+      "observation.images.image": [
+        1,
+        256,
+        256,
+        3
+      ],
+      "observation.images.image2": [
+        1,
+        256,
+        256,
+        3
+      ],
+      "observation.state": [
+        1,
+        8
+      ]
+    },
+    "image_keys": [
+      "observation.images.image",
+      "observation.images.image2"
+    ],
+    "action_space": "Box(-inf, inf, (7,), float32)",
+    "success_after_random": false
+  },
+  "1": {
+    "description": "pick up the cream cheese and place it in the basket",
+    "make_s": 0.0,
+    "sec_per_step": 0.133,
+    "obs_shapes": {
+      "observation.images.image": [
+        1,
+        256,
+        256,
+        3
+      ],
+      "observation.images.image2": [
+        1,
+        256,
+        256,
+        3
+      ],
+      "observation.state": [
+        1,
+        8
+      ]
+    },
+    "image_keys": [
+      "observation.images.image",
+      "observation.images.image2"
+    ],
+    "action_space": "Box(-inf, inf, (7,), float32)",
+    "success_after_random": false
+  },
+  "2": {
+    "description": "pick up the salad dressing and place it in the basket",
+    "make_s": 0.0,
+    "sec_per_step": 0.123,
+    "obs_shapes": {
+      "observation.images.image": [
+        1,
+        256,
+        256,
+        3
+      ],
+      "observation.images.image2": [
+        1,
+        256,
+        256,
+        3
+      ],
+      "observation.state": [
+        1,
+        8
+      ]
+    },
+    "image_keys": [
+      "observation.images.image",
+      "observation.images.image2"
+    ],
+    "action_space": "Box(-inf, inf, (7,), float32)",
+    "success_after_random": false
+  }
+}

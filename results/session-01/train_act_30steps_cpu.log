@@ -1,0 +1,3 @@
+INFO 2026-12-15 07:28:39 ot_train.py:887 step:10 smpl:80 ep:0 epch:0.16 loss:42.545 grdn:731.815 lr:1.0e-05 data_s:0.795 prep_s:0.060 updt_s:12.324 step_s:13.184 smp/s:1 l1_loss:0.534 kld_loss:4.201
+INFO 2026-12-15 07:30:23 ot_train.py:887 step:20 smpl:160 ep:1 epch:0.31 loss:9.372 grdn:251.349 lr:1.0e-05 data_s:0.004 prep_s:0.063 updt_s:10.367 step_s:10.437 smp/s:1 l1_loss:0.498 kld_loss:0.887
+INFO 2026-12-15 07:32:07 ot_train.py:887 step:30 smpl:240 ep:1 epch:0.47 loss:6.939 grdn:188.668 lr:1.0e-05 data_s:0.006 prep_s:0.060 updt_s:10.265 step_s:10.337 smp/s:1 l1_loss:0.417 kld_loss:0.652

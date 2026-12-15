@@ -1,0 +1,64 @@
+# Imitation learning for a simulated robot arm (LeRobot + LIBERO)
+
+Teaching a 7-DoF Franka Panda arm in simulation to pick up an object and put it in a basket, by imitating human demonstrations, then measuring how often it actually succeeds and how robust it is.
+
+**Status (Dec 15, 2026): session 1 of 7 done.** Toolchain set up and the full loop (simulator → demonstrations → training → closed-loop evaluation) runs end to end. No trained-policy results yet; those come from the GPU runs in `notebooks/`.
+
+## Question
+How well do imitation-learning policies (ACT, then Diffusion Policy) learn single pick-and-place tasks from about 40-50 demonstrations, how does success scale with the number of demonstrations, and how much do they break under camera, lighting and layout changes (LIBERO-plus)?
+
+## Setup
+- **Benchmark:** LIBERO-Object (10 tasks, same scene family, different target objects). We use tasks 0-2.
+- **Data:** `lerobot/libero` on the Hugging Face Hub (1,693 human demos over 40 tasks; 2 cameras at 256×256, 8-D state, 7-D action at 20 Hz).
+- **Policies:** ACT (Action Chunking with Transformers) first, Diffusion Policy second. Neither reads the task instruction, so we train one policy per task.
+- **Metric:** closed-loop success rate over 50 episodes per task (LIBERO's 50 fixed starting layouts), with 95% Wilson intervals.
+- **Compute:** free Colab T4 for training; any CPU for simulator checks.
+
+## Plan
+| # | Session | Output |
+|---|---|---|
+| 1 | Setup, smoke test (done) | env + pipeline verified on CPU, this repo, Colab notebook |
+| 2 | ACT on 3 LIBERO-Object tasks | success rates with CIs, failure videos |
+| 3 | Diffusion Policy, same tasks | ACT vs diffusion comparison |
+| 4 | Demo-count ablation (10/25/50 demos) | success vs data curve |
+| 5 | LIBERO-plus robustness | success under each perturbation |
+| 6 | Stretch: SmolVLA (language-conditioned, multi-task) | one policy for all three tasks |
+| 7 | Ship | clean repo, write-up, short video |
+
+## Repo layout
+```
+configs/tasks.yaml          the three tasks, dataset, pinned LeRobot commit
+configs/act_t4.env          ACT hyperparameters for a free T4
+notebooks/02_act_libero_object_colab.ipynb   session 2, run on Colab
+scripts/select_episodes.py  find a task's episodes inside a multi-task dataset
+scripts/train_act.sh        lerobot-train wrapper (one task)
+scripts/eval_policy.sh      lerobot-eval wrapper (closed-loop success)
+scripts/summarize_eval.py   eval_info.json files -> results table with Wilson CIs
+scripts/sim_smoke.py        build LIBERO-Object envs on CPU, save frames
+scripts/scripted_expert.py  hand-written pick-and-place controller (pipeline tests only)
+scripts/record_scripted.py  record scripted demos into a LeRobot dataset
+docs/session-01-log.md      what ran in session 1, with measured numbers
+results/session-01/         smoke-test outputs (frames, videos, JSON)
+```
+
+## Quick start (Linux, Python 3.12)
+```bash
+git clone https://github.com/huggingface/lerobot.git && cd lerobot
+git checkout 8912ef53d00283fb39fcceeeda51c014ad547f6a
+pip install -e ".[libero,training,av-dep]"
+export MUJOCO_GL=egl          # headless rendering; needs libegl1 (or use osmesa)
+cd /path/to/this/repo
+python scripts/sim_smoke.py results/smoke                     # simulator check, CPU is fine
+bash scripts/train_act.sh 0 runs/act_task0                    # GPU
+bash scripts/eval_policy.sh runs/act_task0/checkpoints/last/pretrained_model 0 50 eval/act_task0
+python scripts/summarize_eval.py eval/*
+```
+
+## Results
+None yet. Every number in this repo is measured and the run that produced it is named next to it.
+
+## References
+- LIBERO: Liu et al., *Benchmarking Knowledge Transfer for Lifelong Robot Learning*, NeurIPS 2023 Datasets & Benchmarks.
+- ACT: Zhao et al., *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware*, RSS 2023.
+- Diffusion Policy: Chi et al., RSS 2023.
+- LeRobot: Hugging Face, github.com/huggingface/lerobot.
