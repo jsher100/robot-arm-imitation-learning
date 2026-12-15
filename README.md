@@ -55,7 +55,11 @@ python scripts/summarize_eval.py eval/*
 ```
 
 ## Results
-None yet. Every number in this repo is measured and the run that produced it is named next to it.
+Every number in this repo is measured and the run that produced it is named next to it.
+
+**Session 1 (CPU pipeline test, not a benchmark).** ACT trained 6,000 steps on 31 scripted demos of task 0, image encoder from scratch: loss 3.09 → 0.146, but 0/10 successes at checkpoints 1K, 3K and 6K (Wilson 95% CI 0-27.8% each). Details: [`docs/session-01-log.md`](docs/session-01-log.md), [`results/session-01/cpu_eval_table.md`](results/session-01/cpu_eval_table.md).
+
+Real results start in session 2, on the human demos with a GPU.
 
 ## References
 - LIBERO: Liu et al., *Benchmarking Knowledge Transfer for Lifelong Robot Learning*, NeurIPS 2023 Datasets & Benchmarks.
