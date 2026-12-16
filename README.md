@@ -12,7 +12,7 @@ How well do imitation-learning policies (ACT, then Diffusion Policy) learn singl
 - **Data:** `lerobot/libero` on the Hugging Face Hub (1,693 human demos over 40 tasks; 2 cameras at 256×256, 8-D state, 7-D action at 20 Hz).
 - **Policies:** ACT (Action Chunking with Transformers) first, Diffusion Policy second. Neither reads the task instruction, so we train one policy per task.
 - **Metric:** closed-loop success rate over 50 episodes per task (LIBERO's 50 fixed starting layouts), with 95% Wilson intervals.
-- **Compute:** free Colab T4 for training; any CPU for simulator checks.
+- **Compute:** a free GPU for training (Colab T4, or Kaggle when Colab's free limit runs out); any CPU for simulator checks.
 
 ## Plan
 | # | Session | Output |
@@ -30,6 +30,7 @@ How well do imitation-learning policies (ACT, then Diffusion Policy) learn singl
 configs/tasks.yaml          the three tasks, dataset, pinned LeRobot commit
 configs/act_t4.env          ACT hyperparameters for a free T4
 notebooks/02_act_libero_object_colab.ipynb   session 2, run on Colab
+notebooks/02_act_libero_object_kaggle.ipynb  same notebook for Kaggle's free GPU
 scripts/select_episodes.py  find a task's episodes inside a multi-task dataset
 scripts/train_act.sh        lerobot-train wrapper (one task)
 scripts/eval_policy.sh      lerobot-eval wrapper (closed-loop success)
