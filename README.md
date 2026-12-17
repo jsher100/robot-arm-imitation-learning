@@ -2,7 +2,7 @@
 
 Teaching a 7-DoF Franka Panda arm in simulation to pick up an object and put it in a basket, by imitating human demonstrations, then measuring how often it actually succeeds and how robust it is.
 
-**Status (Dec 15, 2026): session 1 of 7 done.** Toolchain set up and the full loop (simulator → demonstrations → training → closed-loop evaluation) runs end to end. No trained-policy results yet; those come from the GPU runs in `notebooks/`.
+**Status (Dec 16, 2026): session 2 in progress.** ACT trained on task 0 for 10,000 steps on a free Kaggle GPU: 22/50 successes (44%) when it looks again every 20 actions, up from 4/50 with LeRobot's default of 100. Tasks 1 and 2 are next.
 
 ## Question
 How well do imitation-learning policies (ACT, then Diffusion Policy) learn single pick-and-place tasks from about 40-50 demonstrations, how does success scale with the number of demonstrations, and how much do they break under camera, lighting and layout changes (LIBERO-plus)?
@@ -39,6 +39,7 @@ scripts/sim_smoke.py        build LIBERO-Object envs on CPU, save frames
 scripts/scripted_expert.py  hand-written pick-and-place controller (pipeline tests only)
 scripts/record_scripted.py  record scripted demos into a LeRobot dataset
 docs/session-01-log.md      what ran in session 1, with measured numbers
+docs/session-02-log.md      session 2 on Kaggle: task 0 training and evaluation
 results/session-01/         smoke-test outputs (frames, videos, JSON)
 ```
 
@@ -60,7 +61,7 @@ Every number in this repo is measured and the run that produced it is named next
 
 **Session 1 (CPU pipeline test, not a benchmark).** ACT trained 6,000 steps on 31 scripted demos of task 0, image encoder from scratch: loss 3.09 → 0.146, but 0/10 successes at checkpoints 1K, 3K and 6K (Wilson 95% CI 0-27.8% each). Details: [`docs/session-01-log.md`](docs/session-01-log.md), [`results/session-01/cpu_eval_table.md`](results/session-01/cpu_eval_table.md).
 
-Real results start in session 2, on the human demos with a GPU.
+**Session 2, task 0 (Kaggle GPU, 44 human demos, 10,000 steps, loss 0.132).** Same checkpoint, 50 episodes, seed 1000: 4/50 (8%, CI 3.2-18.8%) with the default 100 actions per look; 22/50 (44%, CI 31.2-57.7%) with 20; 9/50 with 10; 8/50 with temporal ensembling. 20 was chosen on these same 50 layouts, so tasks 1 and 2 are the fair check. Details: [`docs/session-02-log.md`](docs/session-02-log.md).
 
 ## References
 - LIBERO: Liu et al., *Benchmarking Knowledge Transfer for Lifelong Robot Learning*, NeurIPS 2023 Datasets & Benchmarks.
