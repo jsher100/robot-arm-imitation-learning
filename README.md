@@ -2,7 +2,7 @@
 
 Teaching a 7-DoF Franka Panda arm in simulation to pick up an object and put it in a basket, by imitating human demonstrations, then measuring how often it actually succeeds and how robust it is.
 
-**Status (Dec 16, 2026): session 2 in progress.** ACT trained on task 0 for 10,000 steps on a free Kaggle GPU: 22/50 successes (44%) when it looks again every 20 actions, up from 4/50 with LeRobot's default of 100. Tasks 1 and 2 are next.
+**Status (Dec 16, 2026): session 2 in progress.** ACT trained 10,000 steps per task on a free Kaggle GPU. Looking again every 20 actions instead of LeRobot's default 100: task 0 4/50 → 22/50, task 1 3/50 → 41/50. Task 2 is next.
 
 ## Question
 How well do imitation-learning policies (ACT, then Diffusion Policy) learn single pick-and-place tasks from about 40-50 demonstrations, how does success scale with the number of demonstrations, and how much do they break under camera, lighting and layout changes (LIBERO-plus)?
@@ -61,7 +61,7 @@ Every number in this repo is measured and the run that produced it is named next
 
 **Session 1 (CPU pipeline test, not a benchmark).** ACT trained 6,000 steps on 31 scripted demos of task 0, image encoder from scratch: loss 3.09 → 0.146, but 0/10 successes at checkpoints 1K, 3K and 6K (Wilson 95% CI 0-27.8% each). Details: [`docs/session-01-log.md`](docs/session-01-log.md), [`results/session-01/cpu_eval_table.md`](results/session-01/cpu_eval_table.md).
 
-**Session 2, task 0 (Kaggle GPU, 44 human demos, 10,000 steps, loss 0.132).** Same checkpoint, 50 episodes, seed 1000: 4/50 (8%, CI 3.2-18.8%) with the default 100 actions per look; 22/50 (44%, CI 31.2-57.7%) with 20; 9/50 with 10; 8/50 with temporal ensembling. 20 was chosen on these same 50 layouts, so tasks 1 and 2 are the fair check. Details: [`docs/session-02-log.md`](docs/session-02-log.md).
+**Session 2, task 0 (Kaggle GPU, 44 human demos, 10,000 steps, loss 0.132).** Same checkpoint, 50 episodes, seed 1000: 4/50 (8%, CI 3.2-18.8%) with the default 100 actions per look; 22/50 (44%, CI 31.2-57.7%) with 20; 9/50 with 10; 8/50 with temporal ensembling. 20 was chosen on these same 50 layouts; on task 1, where it wasn't tuned, it went from 3/50 (6%) at 100 to 41/50 (82%, CI 69.2-90.2%) at 20. Details: [`docs/session-02-log.md`](docs/session-02-log.md).
 
 ## References
 - LIBERO: Liu et al., *Benchmarking Knowledge Transfer for Lifelong Robot Learning*, NeurIPS 2023 Datasets & Benchmarks.
