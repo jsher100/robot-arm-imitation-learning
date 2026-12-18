@@ -97,18 +97,13 @@ bash scripts/eval_policy.sh runs/act_task0/checkpoints/last/pretrained_model 0 5
 python scripts/summarize_eval.py eval/*
 ```
 
-## Plan
-| # | Session | Status |
-|---|---|---|
-| 1 | Setup and CPU pipeline test | done |
-| 2 | ACT on 3 LIBERO-Object tasks, chunk-length study, failure review | done |
-| 3 | Diffusion Policy on the same tasks | next |
-| 4 | Demo-count ablation (10/25/50 demos) | planned |
-| 5 | LIBERO-plus robustness (camera, lighting, layout changes) | planned |
-| 6 | One language-conditioned policy across tasks (e.g., SmolVLA) | planned |
-| 7 | Write-up and short video | planned |
-
-Also on the list: more training steps, image augmentation and a check of the demonstrations for task 0, aimed at grasp precision.
+## Future directions
+This project covered setup, ACT on three tasks, the chunk-length study and the failure review. Natural next steps, not yet done:
+- Task 0 grasp precision: more training steps, image augmentation and a check of its demonstrations.
+- Diffusion Policy on the same three tasks, evaluated the same way, for an ACT comparison.
+- A demo-count study (10, 25 and 50 demos) to see how success scales with data.
+- Robustness under camera, lighting and layout changes with LIBERO-plus.
+- One language-conditioned policy across tasks (e.g., SmolVLA) compared with the per-task ACT policies.
 
 ## References
 
