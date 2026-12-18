@@ -1,6 +1,6 @@
 # Session 2 log: ACT on LIBERO-Object task 0 (Kaggle GPU)
 
-Every number here was measured on the run named next to it. Runs were done on a free Kaggle GPU notebook (`notebooks/02_act_libero_object_kaggle.ipynb`) on Dec 16, 2026.
+Every number here was measured on the run named next to it. Runs were done on a free Kaggle GPU notebook (`notebooks/02_act_libero_object_kaggle.ipynb`, Tesla T4) on Dec 16 and 17, 2026. Dataset `lerobot/libero` at commit a1aaacb7.
 
 ## Setup
 - LeRobot pinned as in `configs/tasks.yaml`; dataset `lerobot/libero`, task 0 of LIBERO-Object: 44 human demos, 6,867 frames.
@@ -44,17 +44,43 @@ Task 1 of LIBERO-Object (cream cheese, 45 demos), same training settings, 10,000
 
 The same jump on a task it wasn't chosen on. Still one seed and one training run per task.
 
+## Task 2: `act_task2_10k`
+Task 2 of LIBERO-Object (salad dressing, 47 demos), same settings. Kaggle ended the first session after the step-8,000 checkpoint; training resumed from it with `--resume=true` and reached "End of training". Loss: 0.530 at step 2,000, 0.126 at step 10,000 (the losses in between were lost with the first session's log).
+
+| Actions before looking again | Successes | 95% Wilson interval |
+|---|---|---|
+| 100 (LeRobot default) | 39/50 (78%) | 64.8% to 87.2% |
+| **20** | **50/50 (100%)** | **92.9% to 100%** |
+
+## Summary across tasks (10,000 steps each, 50 episodes, seed 1000)
+| Task | Demos | 100 actions per look | 20 actions per look |
+|---|---|---|---|
+| 0: alphabet soup | 44 | 4/50 (8%) | 22/50 (44%) |
+| 1: cream cheese | 45 | 3/50 (6%) | 41/50 (82%) |
+| 2: salad dressing | 47 | 39/50 (78%) | 50/50 (100%) |
+
+20 was the better of the two settings on all three tasks. Tasks 1 and 2 were not used to choose it. One seed and one training run per task.
+
 ## Failure review (100-action run)
 `lerobot-eval` saves video for the first 10 episodes only. Those were reviewed as still frames:
 - Episodes 1, 3, 5, 7, 9: the arm reaches the correct can, closes just off it, then carries on to the basket empty.
 - Episode 0: the same miss, and it also lifted the black bottle and dropped it.
 - Episode 4: success, grasped on the first try.
 
+Later, the saved videos of the task 0 runs at 20 and 10 actions per look were reviewed the same way (6 failures at 20, 8 at 10, all with video). All 14 failures missed the first grasp on the correct can and came up empty; afterwards the arm hovered, retried, knocked over nearby objects or went to the basket empty. None picked the can up and dropped it, froze from the start, or went for the wrong object. So on task 0 the policy picks the right object, and grasp precision on the can is the limit.
+
 So the 100-action failures start with a missed grasp that the policy never corrects, which fits the gain from looking again sooner.
 
 ## Speed fix
 MuJoCo was rendering on the CPU because Kaggle ships NVIDIA's EGL library without registering it. Registering it (section 2 of the Kaggle notebook) cut 50 evaluation episodes from about 47 minutes to about 8.
 
+## Notebook notes
+- The `checkpoints/last` shortcut doesn't survive a new Kaggle session; point to `checkpoints/010000`.
+- The GPU rendering fix has to run again after every kernel restart and in every new session.
+- `/tmp` (install, logs, helper files) is wiped in a new session, so setup (sections 1 to 6) runs again each time.
+- Kaggle can end a session when the computer sleeps or the tab sits idle; long runs can resume from the last saved checkpoint.
+- Pressing run on a cell that's already queued queues another copy.
+
 ## Next
-- Train and evaluate task 2 at 100 and 20 actions per look.
-- Watch failures at 20 actions per look on task 0 to see why it trails task 1.
+- Task 0: longer training, more or augmented demos, or finer actions around the grasp.
+- Session 3: Diffusion Policy on the same three tasks, evaluated the same way.
